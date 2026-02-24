@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>💜 Clique em mim 💜</title>
+
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+    flex-direction: column;
+    text-align: center;
+    background: linear-gradient(-45deg, #4c1d95, #7e22ce, #a855f7, #c084fc);
+    background-size: 400% 400%;
+    animation: fundoAnimado 10s ease infinite;
+  }
+
+  @keyframes fundoAnimado {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  button {
+    padding: 16px 34px;
+    font-size: 22px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    background: #c084fc;
+    color: white;
+    transition: 0.25s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    z-index: 2;
+  }
+
+  button:hover {
+    transform: scale(1.08);
+    background: #a855f7;
+  }
+
+  #mensagem {
+    margin-top: 30px;
+    font-size: 26px;
+    min-height: 40px;
+    white-space: pre-wrap;
+    z-index: 2;
+  }
+
+  .coracao {
+    position: absolute;
+    top: -20px;
+    font-size: 20px;
+    animation: cair linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes cair {
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  .sparkle {
+    position: absolute;
+    color: #fff;
+    animation: brilho 1.5s linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes brilho {
+    0% { opacity: 1; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(1.5); }
+  }
+</style>
+</head>
+<body>
+
+<button onclick="iniciar()">💜 Clique em mim 💜</button>
+<div id="mensagem"></div>
+
+<audio id="somFofo" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b6f3b.mp3?filename=click-124467.mp3"></audio>
+
+<script>
+const texto = "💜 Você é incrível Jeo te amo muito....... mas e o cu ? 💜✨";
+
+function iniciar() {
+  document.getElementById("somFofo").play();
+  digitarTexto(texto);
+  iniciarChuva();
+  explosaoCoracoes();
+  iniciarBrilhos();
+}
+
+// texto digitando
+function digitarTexto(texto) {
+  const el = document.getElementById("mensagem");
+  el.textContent = "";
+  let i = 0;
+
+  function escrever() {
+    if (i < texto.length) {
+      el.textContent += texto.charAt(i);
+      i++;
+      setTimeout(escrever, 40);
+    }
+  }
+  escrever();
+}
+
+// chuva contínua
+function iniciarChuva() {
+  setInterval(() => {
+    criarCoracao(Math.random() * window.innerWidth, -20, 2 + Math.random() * 3);
+  }, 250);
+}
+
+// explosão ao clicar
+function explosaoCoracoes() {
+  const centroX = window.innerWidth / 2;
+  const centroY = window.innerHeight / 2;
+
+  for (let i = 0; i < 25; i++) {
+    const coracao = document.createElement("div");
+    coracao.className = "coracao";
+    coracao.innerHTML = "💜";
+    coracao.style.left = centroX + "px";
+    coracao.style.top = centroY + "px";
+    coracao.style.animationDuration = "3s";
+
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = 200 + Math.random() * 200;
+
+    coracao.animate([
+      { transform: "translate(0,0)", opacity: 1 },
+      { transform: `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px)`, opacity: 0 }
+    ], {
+      duration: 1200,
+      easing: "ease-out"
+    });
+
+    document.body.appendChild(coracao);
+    setTimeout(() => coracao.remove(), 1200);
+  }
+}
+
+function criarCoracao(x, y, duracao) {
+  const coracao = document.createElement("div");
+  coracao.className = "coracao";
+  coracao.innerHTML = "💜";
+  coracao.style.left = x + "px";
+  coracao.style.top = y + "px";
+  coracao.style.animationDuration = duracao + "s";
+  document.body.appendChild(coracao);
+  setTimeout(() => coracao.remove(), duracao * 1000);
+}
+
+// brilhos aleatórios
+function iniciarBrilhos() {
+  setInterval(() => {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.innerHTML = "✨";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1500);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
